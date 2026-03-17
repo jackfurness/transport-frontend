@@ -1,6 +1,6 @@
 :root {
     --bg: #f4f7fb;
-    --surface: rgba(255, 255, 255, 0.92);
+    --surface: rgba(255, 255, 255, 0.94);
     --surface-strong: #ffffff;
     --text: #0e1b2c;
     --muted: #4d6177;
@@ -11,9 +11,9 @@
     --success-text: #0a6b46;
     --danger-bg: #fdecef;
     --danger-text: #a1273b;
-    --shadow: 0 18px 50px rgba(14, 27, 44, 0.08);
-    --radius-xl: 28px;
-    --radius-lg: 20px;
+    --shadow: 0 12px 28px rgba(14, 27, 44, 0.08);
+    --radius-xl: 24px;
+    --radius-lg: 18px;
     --radius-md: 14px;
     --max-width: 760px;
   }
@@ -22,6 +22,10 @@
   *::before,
   *::after {
     box-sizing: border-box;
+  }
+  
+  html {
+    -webkit-text-size-adjust: 100%;
   }
   
   html,
@@ -36,13 +40,17 @@
   }
   
   body {
-    padding: 16px 16px 36px;
     line-height: 1.5;
+    padding:
+      max(12px, env(safe-area-inset-top))
+      12px
+      max(20px, env(safe-area-inset-bottom))
+      12px;
   }
   
   .skip-link {
     position: absolute;
-    left: 16px;
+    left: 12px;
     top: -100px;
     z-index: 1000;
     background: #ffffff;
@@ -54,20 +62,21 @@
   }
   
   .skip-link:focus {
-    top: 16px;
+    top: 12px;
   }
   
   .app-shell {
+    width: 100%;
     max-width: var(--max-width);
     margin: 0 auto;
   }
   
   .topbar {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 16px;
   }
   
   .topbar-copy {
@@ -75,8 +84,8 @@
   }
   
   .eyebrow {
-    margin: 0 0 6px;
-    font-size: 13px;
+    margin: 0 0 4px;
+    font-size: 12px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--muted);
@@ -90,24 +99,24 @@
   }
   
   h1 {
-    font-size: clamp(2rem, 6vw, 2.8rem);
-    line-height: 1;
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+    line-height: 1.02;
   }
   
   .section-title {
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
   
   .content {
     display: grid;
-    gap: 16px;
+    gap: 12px;
   }
   
   .hero-card,
   .controls-card,
   .list-card {
     background: var(--surface);
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.72);
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow);
     backdrop-filter: blur(18px);
@@ -116,62 +125,65 @@
   
   .hero-card {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 24px;
-    align-items: center;
-    padding: 24px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px;
+  }
+  
+  .hero-copy {
+    min-width: 0;
   }
   
   .hero-label {
     color: var(--muted);
-    margin-bottom: 8px;
-    font-size: 14px;
+    margin-bottom: 6px;
+    font-size: 13px;
   }
   
   .hero-title {
-    font-size: clamp(1.6rem, 4vw, 2.1rem);
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    line-height: 1.08;
   }
   
   .hero-destination {
-    margin-top: 8px;
-    font-size: 1.05rem;
+    margin-top: 6px;
+    font-size: 1rem;
     color: var(--muted);
   }
   
   .hero-meta {
     margin-top: 10px;
     color: var(--muted);
-    font-size: 0.95rem;
+    font-size: 0.92rem;
   }
   
   .hero-timing {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    min-width: 96px;
+    gap: 12px;
   }
   
   .hero-minutes {
     display: grid;
     place-items: center;
-    width: 92px;
-    height: 92px;
+    width: 84px;
+    height: 84px;
     border-radius: 999px;
     background: var(--accent-soft);
     color: var(--accent);
-    font-size: 2rem;
+    font-size: 1.9rem;
     font-weight: 800;
+    flex-shrink: 0;
   }
   
   .hero-unit {
-    margin-top: 10px;
     color: var(--muted);
     font-size: 14px;
   }
   
   .controls-card,
   .list-card {
-    padding: 20px;
+    padding: 16px;
   }
   
   .controls-header,
@@ -179,16 +191,17 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 16px;
+    gap: 10px;
+    margin-bottom: 14px;
   }
   
   .tab-row {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     overflow-x: auto;
     padding-bottom: 2px;
     scrollbar-width: none;
+    scroll-snap-type: x proximity;
   }
   
   .tab-row::-webkit-scrollbar {
@@ -201,8 +214,9 @@
     border: 0;
     cursor: pointer;
     transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
-    min-height: 44px;
+    min-height: 48px;
     font: inherit;
+    touch-action: manipulation;
   }
   
   .tab-button {
@@ -212,6 +226,7 @@
     background: #eaf1fb;
     color: var(--text);
     font-weight: 700;
+    scroll-snap-align: start;
   }
   
   .tab-button.active {
@@ -222,7 +237,7 @@
   
   .ghost-button {
     border-radius: 999px;
-    padding: 10px 14px;
+    padding: 12px 14px;
     background: rgba(14, 27, 44, 0.05);
     color: var(--text);
     font-weight: 700;
@@ -243,15 +258,15 @@
     list-style: none;
     padding: 0;
     display: grid;
-    gap: 12px;
+    gap: 10px;
   }
   
   .departure-item {
     display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 14px;
-    align-items: center;
-    padding: 16px;
+    grid-template-columns: 52px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 14px;
     background: var(--surface-strong);
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
@@ -259,21 +274,21 @@
   }
   
   .departure-item:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 30px rgba(14, 27, 44, 0.06);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(14, 27, 44, 0.06);
     border-color: rgba(0, 87, 184, 0.20);
   }
   
   .line-pill {
-    min-width: 56px;
-    height: 56px;
-    border-radius: 16px;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
     display: grid;
     place-items: center;
     background: var(--accent-soft);
     color: var(--accent);
     font-weight: 800;
-    font-size: 1.1rem;
+    font-size: 1rem;
   }
   
   .departure-main {
@@ -281,7 +296,7 @@
   }
   
   .destination {
-    font-size: 1.02rem;
+    font-size: 1rem;
     font-weight: 800;
     margin-bottom: 6px;
   }
@@ -289,24 +304,30 @@
   .meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 12px;
+    gap: 6px 10px;
     color: var(--muted);
-    font-size: 0.93rem;
+    font-size: 0.9rem;
   }
   
   .departure-side {
-    text-align: right;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 8px;
   }
   
   .minutes {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     font-weight: 800;
+    line-height: 1;
   }
   
   .minutes-label {
     margin-top: 4px;
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
   
   .status-chip {
@@ -316,7 +337,7 @@
     margin-top: 10px;
     padding: 8px 10px;
     border-radius: 999px;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 800;
   }
   
@@ -354,26 +375,80 @@
     }
   }
   
-  @media (max-width: 640px) {
+  /* Tablet and up */
+  @media (min-width: 640px) {
+    body {
+      padding:
+        max(18px, env(safe-area-inset-top))
+        18px
+        max(28px, env(safe-area-inset-bottom))
+        18px;
+    }
+  
+    .topbar {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+  
+    .content {
+      gap: 16px;
+    }
+  
     .hero-card {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      padding: 24px;
     }
   
     .hero-timing {
-      align-items: flex-start;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      min-width: 96px;
+    }
+  
+    .hero-minutes {
+      width: 92px;
+      height: 92px;
+      font-size: 2rem;
+    }
+  
+    .controls-card,
+    .list-card {
+      padding: 20px;
     }
   
     .departure-item {
-      grid-template-columns: auto 1fr;
+      grid-template-columns: 56px 1fr auto;
+      align-items: center;
+      padding: 16px;
+      gap: 14px;
+    }
+  
+    .line-pill {
+      width: 56px;
+      height: 56px;
+      font-size: 1.1rem;
     }
   
     .departure-side {
-      grid-column: 1 / -1;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      grid-column: auto;
+      display: block;
+      text-align: right;
+      padding-top: 0;
+    }
+  
+    .minutes {
+      font-size: 1.4rem;
+    }
+  }
+  
+  /* Desktop enhancement only */
+  @media (min-width: 960px) {
+    .content {
+      gap: 18px;
     }
   }
   

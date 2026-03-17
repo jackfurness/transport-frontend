@@ -62,34 +62,54 @@ function bindEvents() {
     installPromptEvent = null;
     elements.installButton.classList.add('hidden');
   });
-}
-
-async function loadDepartures(force = false) {
-    setLoadingState();
-  
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000);
-  
-    try {
-      const response = await fetch(`${API_BASE}/${currentFavourite}`, {
-        cache: force ? 'reload' : 'default',
-        signal: controller.signal
-      });
-  
-      clearTimeout(timeoutId);
-  
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-  
-      const data = await response.json();
-      lastSuccessfulData = data;
-      renderDepartures(data);
-    } catch (error) {
-      clearTimeout(timeoutId);
-      renderError(error);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      loadDepartures(true);
     }
+  });
+}
+async function loadDepartures(force = false, showLoading = true) {
+  if (showLoading) {
+    setLoadingState();
   }
+
+  try {
+    const response = await fetch(`${API_BASE}/${currentFavourite}`, {
+      cache: force ? 'reload' : 'default'
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    lastSuccessfulData = data;
+    renderDepartures(data);
+  } catch (error) {
+    renderError(error);
+  }
+}
+async function loadDepartures(force = false, showLoading = true) {
+  if (showLoading) {
+    setLoadingState();
+  }
+
+  try {
+    const response = await fetch(`${API_BASE}/${currentFavourite}`, {
+      cache: force ? 'reload' : 'default'
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    lastSuccessfulData = data;
+    renderDepartures(data);
+  } catch (error) {
+    renderError(error);
+  }
+}
 
 function renderTabs() {
   elements.favouriteTabs.innerHTML = '';
